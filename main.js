@@ -366,20 +366,23 @@
     const time = document.createElement('time');
     time.dateTime = pull.date.slice(0, 10);
     // Some browsers write "Sept".
-    time.textContent = (pull.state === 'open' ? 'open since ' : '') + day.format(new Date(time.dateTime)).replace('Sept', 'Sep');
+    time.textContent = (pull.state === 'open' ? 'since ' : '') + day.format(new Date(time.dateTime)).replace('Sept', 'Sep');
     const item = document.createElement('li');
     item.className = 'pull';
     item.append(title, ' ', time);
     return item;
   }
 
-  function showPulls(list, pulls) {
-    const items = pulls.map(pullItem);
-    const old = [...list.querySelectorAll('.pull')];
+  function showPulls(box, pulls) {
+    const list = document.createElement('ul');
+    list.append(...pulls.map(pullItem));
+    const old = box.querySelector('ul');
     // Leave the page alone when nothing changed, so keyboard focus isn't lost.
-    if (items.map((i) => i.outerHTML).join() === old.map((i) => i.outerHTML).join()) return;
-    for (const item of old) item.remove();
-    list.append(...items);
+    if (list.innerHTML === old.innerHTML) return;
+    old.replaceWith(list);
+    const kind = box.classList.contains('open') ? 'open' : 'merged';
+    box.querySelector('h4').textContent = `${pulls.length} ${kind} pull request${pulls.length === 1 ? '' : 's'}`;
+    box.hidden = !pulls.length;
   }
 
   async function loadPulls() {
@@ -401,10 +404,8 @@
 
     for (const org of document.querySelectorAll('[data-org]')) {
       const mine = pulls.filter((p) => p.repository_url.includes(`/repos/${org.dataset.org}/`));
-      const merged = mine.filter((p) => p.pull_request.merged_at);
       showPulls(org.querySelector('.open'), mine.filter((p) => p.state === 'open'));
-      showPulls(org.querySelector('.merged ul'), merged);
-      org.querySelector('.merged h4').textContent = `${merged.length} merged pull requests`;
+      showPulls(org.querySelector('.merged'), mine.filter((p) => p.pull_request.merged_at));
     }
   }
 

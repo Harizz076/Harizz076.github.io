@@ -136,7 +136,7 @@ main {
 
 section { max-width: var(--column); margin: 0 auto; } /* centred beside the menu */
 @media (min-width: 1180px) {
-  section:has(.graph) { max-width: 1000px; } /* room on the right for the timelines */
+  section:has(.graph:not(.pulls)) { max-width: 1000px; } /* room on the right for the timelines */
   section > :not(.portrait, .project) { max-width: var(--column); }
 }
 section + section { margin-top: 80px; }
@@ -177,8 +177,8 @@ h1, h2, section p { margin-bottom: 1.65em; }
 .albums .loaded { opacity: 1; }
 
 
-/* Leadership, projects, open source and research all share one shape: a logo or name,
-   plain paragraphs, and a timeline under the text or on the far right when there's room. */
+/* Leadership, open source and research share one shape: a logo or name, then plain paragraphs.
+   Roles and studies also get a timeline, under the text or on the far right when there's room. */
 
 .project { margin-bottom: 64px; }
 .project:last-child { margin-bottom: 0; }
@@ -191,6 +191,13 @@ h1, h2, section p { margin-bottom: 1.65em; }
 .placements h3 { color: #0d3765; }
 .story p { margin: 0; }
 .story p + p { margin-top: 16px; }
+
+/* Projects: the year beside the name, and what it was built with under the text */
+.work h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; margin-bottom: 8px; }
+.work span, .work .tools { color: var(--grey); font-size: 15px; font-weight: 400; }
+.work span { flex: none; }
+.work p { margin: 0; }
+.work .tools { margin-top: 6px; }
 
 .graph { --accent: var(--text); margin-top: 20px; font-size: 15px; line-height: 24px; }
 .graph li { position: relative; padding: 8px 0 10px 28px; }
@@ -223,18 +230,17 @@ h1, h2, section p { margin-bottom: 1.65em; }
   background: var(--bg);
   outline: 3px solid var(--bg); /* a small gap between line and dot */
 }
-.graph .open li::after { background: var(--accent); }
+.open li::after { background: var(--accent); }
 
-/* Merged pull requests: one line each, newest first */
-.merged > h4 { margin-bottom: 4px; font-size: 17px; }
-.merged li { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 4px; }
-.merged time { flex: none; line-height: 24px; }
+/* Pull requests: one line each, newest first, right under the text */
+.pulls h4:first-child { margin-bottom: 4px; font-size: 17px; }
+.pulls li { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 4px; }
+.pulls time { flex: none; line-height: 24px; }
 
 .felicity .graph { --accent: #e00533; }
 .infinium .graph { --accent: #5002eb; }
 .osdg .graph { --accent: #2090e7; }
 .placements .graph { --accent: #0d3765; }
-.work .graph { --accent: inherit; }
 [data-org="metabrainz"] .graph { --accent: #eb743b; --deep: #353070; } /* the two halves of the logo */
 [data-org="jaegertracing"] .graph { --accent: #36b5b2; --deep: #005d5d; } /* its teal, light and dark */
 .lab .graph { --accent: #002552; }
@@ -242,10 +248,9 @@ h1, h2, section p { margin-bottom: 1.65em; }
 .brilliance .open { --accent: #f4576a; }
 
 @media (min-width: 1180px) {
-  .org { display: grid; grid-template-columns: minmax(0, var(--column)) 230px; column-gap: 40px; justify-content: space-between; }
+  .org:not([data-org]) { display: grid; grid-template-columns: minmax(0, var(--column)) 230px; column-gap: 40px; justify-content: space-between; }
   .org h3 { grid-column: 1 / -1; }
-  .org .graph { grid-column: 2; grid-row: 2 / span 2; margin-top: -6px; }
-  .org .merged { grid-column: 1; grid-row: 3; margin-top: 24px; }
+  .org .graph:not(.pulls) { margin-top: -6px; }
 }
 
 /* Guestbook: one outlined box, split into rows by hairlines */
