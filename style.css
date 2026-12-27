@@ -86,6 +86,7 @@ a:hover, a:focus-visible { text-decoration: underline 1px; }
 a.listenbrainz { color: #c14f16; }
 a.jaeger { color: #0a7f7c; }
 a.stanford { color: #8c1515; }
+a.iiith { color: #0d3765; }
 a.felicity, .felicity p a { color: #e00533; }
 a.infinium, .infinium p a { color: #5002eb; }
 a.osdg, .osdg p a { color: #1874c4; }
@@ -389,6 +390,7 @@ ul.open li::after, .merged li::after { background: var(--accent); }
 .dark .name .email:hover, .dark .name .email:focus-visible { color: #ff7b72; }
 .dark a.jaeger { color: #4cc6c2; }
 .dark a.stanford { color: #f08080; }
+.dark a.iiith { color: #b4cdf0; }
 .dark a.felicity, .dark .felicity p a { color: #ff6b88; }
 .dark a.infinium, .dark .infinium p a { color: #a98bff; }
 .dark a.osdg, .dark .osdg p a { color: #5fb1f7; }
