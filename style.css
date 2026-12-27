@@ -217,7 +217,7 @@ h1, h2, section p { margin-bottom: 1.65em; }
 .graph ul:first-of-type li:first-child::before { top: 20px; }
 .graph ul:last-child li:last-child::before { bottom: calc(100% - 20px); }
 
-/* Full dot: now. Empty dot: done. */
+/* Timelines: full dot now, empty dot done. Pull requests: full dot merged, empty dot still open. */
 .graph li::after {
   content: "";
   position: absolute;
@@ -230,7 +230,7 @@ h1, h2, section p { margin-bottom: 1.65em; }
   background: var(--bg);
   outline: 3px solid var(--bg); /* a small gap between line and dot */
 }
-.open li::after { background: var(--accent); }
+ul.open li::after, .merged li::after { background: var(--accent); }
 
 /* Pull requests: one line each, newest first, right under the text */
 .pulls h4:first-child { margin-bottom: 4px; font-size: 17px; }
